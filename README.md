@@ -1,70 +1,113 @@
-# Getting Started with Create React App
+# LeafGuard AI — Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React frontend for the LeafGuard AI plant disease detection platform.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Quick Start (VS Code)
 
-### `npm start`
+### 1. Install Node.js
+Download from https://nodejs.org (LTS version)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 2. Open terminal in VS Code
+Press `Ctrl + `` (backtick) to open integrated terminal
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 3. Create the project
+```bash
+npx create-react-app leafguard-ai
+cd leafguard-ai
+```
 
-### `npm test`
+### 4. Copy files
+Replace/add the files from this folder into your project's `src/` and `public/` directories.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 5. Install dependencies
+```bash
+npm install recharts lucide-react react-router-dom
+```
 
-### `npm run build`
+### 6. Start the dev server
+```bash
+npm start
+```
+Opens at http://localhost:3000
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 📁 File Structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+src/
+├── components/
+│   ├── Sidebar.jsx        ← Left navigation panel
+│   ├── Navbar.jsx         ← Top navigation bar with tabs
+│   ├── Dashboard.jsx      ← Main dashboard layout
+│   ├── NewAnalysis.jsx    ← Drag & drop upload box
+│   ├── RecentResults.jsx  ← Grid of recent disease results
+│   ├── AnalysisAccuracy.jsx ← Line chart for model accuracy
+│   ├── RecentlyUploaded.jsx ← Last uploaded image with details
+│   └── FloraChat.jsx      ← AI chat widget (bottom right)
+├── App.jsx                ← Root component, page routing
+├── App.css                ← Global styles + design tokens
+└── index.js               ← React entry point
+```
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🔌 Backend Integration Points
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+All backend integration points are marked with `// TODO` comments. Here's a summary:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 1. Upload Leaf Images — `Dashboard.jsx`
+```js
+const handleUpload = (files) => {
+  // TODO: POST files to your backend
+  // uploadToBackend(files).then(result => setUploadData(result))
+};
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 2. Flora Chat AI — `Dashboard.jsx`
+```js
+const handleFloraChatMessage = (msg) => {
+  // TODO: Send message to your backend AI/LLM service
+};
+```
 
-## Learn More
+### 3. Recent Results — `RecentResults.jsx`
+Pass results as a prop:
+```jsx
+<RecentResults results={yourResultsArray} />
+```
+Each result: `{ id, title, status, statusColor, imageUrl }`
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 4. Analysis Accuracy Chart — `AnalysisAccuracy.jsx`
+Pass chart data as a prop:
+```jsx
+<AnalysisAccuracy data={yourAccuracyData} />
+```
+Each point: `{ month: 'Aug', accuracy: 91 }`
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### 5. Recently Uploaded — `RecentlyUploaded.jsx`
+Pass analysis result from backend:
+```jsx
+<RecentlyUploaded uploadData={yourData} />
+```
+Shape: `{ imageUrl, plant, diseaseType, confidence, detectedAreas, recommendation, status, statusPercent }`
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 🎨 Design Tokens (App.css)
 
-### Analyzing the Bundle Size
+All colors and spacings are CSS variables:
+- `--green-500`: Primary brand green
+- `--green-600`: Hover state
+- `--gray-100 / --gray-200`: Backgrounds
+- `--radius-md / --radius-lg`: Border radii
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 📦 Dependencies
+- `react` + `react-dom` — core
+- `recharts` — accuracy line chart
+- `lucide-react` — icons throughout
+- `react-router-dom` — routing (ready for multi-page expansion)

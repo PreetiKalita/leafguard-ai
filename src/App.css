@@ -1,38 +1,93 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+:root {
+  --green-50: #f0faf4;
+  --green-100: #dcf2e6;
+  --green-200: #b8e5cc;
+  --green-400: #4caf7d;
+  --green-500: #2e9e64;
+  --green-600: #1e7d4b;
+  --green-700: #155c36;
+  --green-800: #0d3d22;
+  --gray-50: #f8f9f7;
+  --gray-100: #f0f1ee;
+  --gray-200: #e2e4df;
+  --gray-300: #c8cbc4;
+  --gray-400: #9a9e96;
+  --gray-600: #5c6057;
+  --gray-700: #3d4138;
+  --gray-800: #252820;
+  --white: #ffffff;
+  --sidebar-width: 220px;
+  --navbar-height: 56px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--green-50);
+  color: var(--gray-800);
   min-height: 100vh;
+}
+
+.app-layout {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  min-height: 100vh;
+}
+
+/* ---- SCROLLBAR ---- */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--gray-100); }
+::-webkit-scrollbar-thumb { background: var(--green-200); border-radius: 10px; }
+
+/* ---- BUTTONS ---- */
+.btn-primary {
+  background: var(--green-500);
   color: white;
+  border: none;
+  padding: 9px 20px;
+  border-radius: var(--radius-md);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
+.btn-primary:hover { background: var(--green-600); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
 
-.App-link {
-  color: #61dafb;
+.btn-outline {
+  background: transparent;
+  color: var(--green-600);
+  border: 1.5px solid var(--green-400);
+  padding: 7px 16px;
+  border-radius: var(--radius-md);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
 }
+.btn-outline:hover { background: var(--green-100); }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* ---- CARDS ---- */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--green-100);
+  box-shadow: var(--shadow-sm);
 }
